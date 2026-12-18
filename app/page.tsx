@@ -2,13 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Marquee } from "@/components/Marquee";
 import { Clover } from "@/components/Clover";
 import { AsciiClover } from "@/components/AsciiClover";
 import { AsciiRidge } from "@/components/AsciiRidge";
-import { TextReveal } from "@/components/ui/text-reveal";
-import { VelocityRow } from "@/components/ui/scroll-velocity";
-import { PhotoReveal } from "@/components/ui/photo-reveal";
-import { JOIN_URL, NEW_TAB, PHOTOS, ROLES, IDEAS } from "@/lib/site";
+import { JOIN_URL, NEW_TAB, PHOTOS, ROLES } from "@/lib/site";
 
 const wrap = "mx-auto max-w-[1280px] px-6 md:px-10";
 const mono = "mono text-[0.7rem] uppercase tracking-[0.12em]";
@@ -22,6 +20,26 @@ function Arrow() {
     </span>
   );
 }
+
+// Inline photo "pill" set inside a headline.
+function PhotoPill({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`relative mx-[0.12em] inline-block h-[0.78em] w-[1.9em] overflow-hidden rounded-full align-[-0.06em] ${className}`}
+    >
+      <Image src={src} alt="" fill sizes="220px" className="object-cover" />
+    </span>
+  );
+}
+
+const STRIP = [
+  { p: PHOTOS.diagonal, tag: "//// wind", cls: "h-[300px] md:h-[440px]", pos: "object-[50%_40%]" },
+  { p: PHOTOS.daisies, tag: "~~ drift", cls: "h-[260px] md:h-[340px] md:mt-24", pos: "object-center" },
+  { p: PHOTOS.marigolds, tag: ":: bloom", cls: "h-[320px] md:h-[400px] md:mt-8", pos: "object-center" },
+  { p: PHOTOS.hills, tag: "^^ ridge", cls: "h-[280px] md:h-[360px] md:mt-36", pos: "object-[50%_60%]" },
+  { p: PHOTOS.field, tag: "--> pass", cls: "h-[300px] md:h-[420px] md:mt-14", pos: "object-[50%_45%]" },
+];
 
 const FRAMES = [
   { src: "/duotone/crowd.webp", top: "June 23, 2026", bottom: "A full library", cls: "sm:mt-0" },
@@ -56,8 +74,8 @@ export default function Home() {
                 your own street, build an AI tool that actually fixes it, and bring it to the finals.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-6 md:justify-end">
-                <Link href="#ideas" className="text-[0.95rem] text-ink underline decoration-ink/25 underline-offset-[6px] hover:decoration-ink">
-                  What could you build?
+                <Link href="#competition" className="text-[0.95rem] text-ink underline decoration-ink/25 underline-offset-[6px] hover:decoration-ink">
+                  How it works
                 </Link>
                 <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
                   Join the team <Arrow />
@@ -68,86 +86,113 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────── Big type that moves with the scroll ───────── */}
-      <section aria-label="Frontier 49" className="overflow-hidden py-16 md:py-24">
-        <VelocityRow baseVelocity={2.2} className="py-1">
-          <span className="f-serif px-[0.35em] text-[clamp(3.4rem,9vw,8.5rem)] leading-none">Build something real</span>
-          <Clover className="h-[clamp(2rem,5vw,4.5rem)] w-auto text-ink" />
-          <span className="f-serif px-[0.35em] text-[clamp(3.4rem,9vw,8.5rem)] italic leading-none text-ink/35">grades 8 to 12</span>
-          <Clover className="h-[clamp(2rem,5vw,4.5rem)] w-auto text-ink" />
-        </VelocityRow>
-        <VelocityRow baseVelocity={1.6} direction={-1} className="mt-2 py-1">
-          <span className="mono px-6 text-[clamp(0.9rem,1.6vw,1.3rem)] uppercase tracking-[0.18em] text-muted">
-            Surrey · Prince George · Tofino · Kelowna · Terrace · Nanaimo · Cranbrook · Richmond · Fort St. John · Victoria ·
-          </span>
-        </VelocityRow>
+      {/* ───────── Photo strip: staggered motion-blur frames with ASCII tags ───────── */}
+      <section aria-label="Photographs" className="pt-16 md:pt-24">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-10 xl:mx-auto xl:max-w-[1440px]">
+          {STRIP.map(({ p, tag, cls, pos }, i) => (
+            <figure key={p.src} className={`group relative w-[68vw] shrink-0 snap-center sm:w-[42vw] md:w-auto ${cls}`}>
+              <div className="grain relative h-full overflow-hidden rounded-[14px]">
+                <Image
+                  src={p.src}
+                  alt=""
+                  fill
+                  priority={i < 2}
+                  sizes="(min-width: 768px) 20vw, 70vw"
+                  className={`object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06] ${pos}`}
+                />
+              </div>
+              <figcaption className={`${mono} absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-ink/70 backdrop-blur-sm`}>
+                {tag}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
-      {/* ───────── Full-bleed photo moment ───────── */}
-      <PhotoReveal src={PHOTOS.diagonal.src} position="50% 30%" className="h-[115svh]">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/55 to-transparent" />
-        <div className={`${wrap} relative flex h-full flex-col justify-between py-16 md:py-24`}>
-          <p className={`${mono} text-ink/70`}>49°00′N → 60°00′N</p>
-          <h2 className="f-serif max-w-[12ch] text-[clamp(3rem,8vw,8rem)] leading-[0.92] tracking-[-0.025em] text-ink">
-            From the 49th parallel to the 60th.
-          </h2>
-          <p className="max-w-[36ch] self-end rounded-2xl bg-white/80 p-5 text-[1.02rem] leading-relaxed text-ink/80 backdrop-blur-md">
-            One competition for every student in British Columbia. Big city or two-hundred-person town, if you can
-            spot a problem, there&rsquo;s a place for you on a team.
+      <Marquee />
+
+      {/* ───────── The competition ───────── */}
+      <section id="competition" className={`${wrap} scroll-mt-24 pb-28 pt-8 md:pb-40 md:pt-12`}>
+        <p className={`${mono} flex items-center gap-2 text-muted`}>
+          <Clover className="h-3 w-auto text-ink" /> The competition
+        </p>
+        <h2 className="f-serif mt-8 text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[1.04]">
+          From the 49th{" "}
+          <span className="whitespace-nowrap">
+            parallel
+            <PhotoPill src={PHOTOS.diagonal.src} />
+          </span>{" "}
+          to the 60th, one competition for every{" "}
+          <span className="whitespace-nowrap">
+            student
+            <Clover className="mx-[0.14em] inline-block h-[0.72em] w-auto align-[-0.04em]" />
+          </span>{" "}
+          in{" "}
+          <span className="whitespace-nowrap">
+            British
+            <PhotoPill src={PHOTOS.marigolds.src} />
+          </span>{" "}
+          Columbia.
+        </h2>
+
+        <div className="mt-16 grid gap-10 text-[1.06rem] leading-relaxed text-ink/80 md:mt-24 md:grid-cols-12">
+          <p className="md:col-span-4 md:col-start-5">
+            Teams of students pick a problem that matters where they live: a bus route that never shows up, a
+            language their grandparents speak and nobody is teaching, a creek nobody is measuring. Then they use AI
+            to do something about it.
+          </p>
+          <p className="md:col-span-4">
+            It&rsquo;s built for curious people, not only coders. If you can spot a problem and you want to try
+            fixing it, there&rsquo;s a place for you on a team.
           </p>
         </div>
-      </PhotoReveal>
-
-      {/* ───────── Manifesto: scroll-driven word reveal ───────── */}
-      <section id="competition" className={`${wrap} scroll-mt-24`}>
-        <TextReveal
-          className="md:pr-[12%]"
-          emphasis={["window", "works"]}
-          text="Most of what you hear about AI happens somewhere else, to someone else. Frontier 49 flips that. Pick a problem you can see from your own window, build the thing that fixes it, and show it to people who can tell you whether it works."
-        />
       </section>
 
-      {/* ───────── Dense moment: an index of ideas ───────── */}
-      <section id="ideas" className={`${wrap} scroll-mt-24 pb-32 pt-10 md:pb-44`}>
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-28">
-              <h2 className="f-serif text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.04]">Problems worth stealing.</h2>
-              <p className="mt-6 max-w-[34ch] text-[1rem] leading-relaxed text-ink/70">
-                A few starting points. They&rsquo;re examples, not a list to pick from: the best projects come from
-                something only your team has noticed.
-              </p>
-              <div className="grain relative mt-10 hidden aspect-[3/4] overflow-hidden rounded-[14px] md:block">
-                <Image src={PHOTOS.marigolds.src} alt="" fill sizes="30vw" className="object-cover" />
-              </div>
-            </div>
-          </div>
-          <ul className="md:col-span-8 md:col-start-5 md:columns-2 md:gap-10">
-            {IDEAS.map((i, n) => (
-              <li key={i.text} className={`mb-0 break-inside-avoid border-t border-line py-5 ${n >= 8 ? "hidden md:block" : ""}`}>
-                <p className={`${mono} text-faint`}>{i.tag}</p>
-                <p className="mt-2 text-[1.05rem] leading-snug text-ink/85">{i.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ───────── How a season runs ───────── */}
+      {/* ───────── How a season runs: photo with ASCII layered over it ───────── */}
       <section className={`${wrap} pb-32 md:pb-44`}>
         <div className="grid items-end gap-14 md:grid-cols-12">
           <div className="relative md:col-span-7">
             <div className="grain relative aspect-[4/3] overflow-hidden rounded-[14px] md:aspect-[5/4]">
-              <Image src={PHOTOS.field.src} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="photo-drift object-cover object-[50%_40%]" />
+              <Image
+                src={PHOTOS.field.src}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 60vw, 100vw"
+                className="photo-drift object-cover object-[50%_40%]"
+              />
+              <pre aria-hidden className="mono absolute left-5 top-5 select-none text-[11px] leading-[1.25] text-ink/65 md:left-7 md:top-7">
+{`> season.start()
+  workshops ... ok
+  mentors ..... ok
+  build ....... _`}
+              </pre>
+            </div>
+            <div className="absolute -bottom-10 right-4 w-[58%] rounded-[14px] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_0_0_1px_rgba(0,0,0,0.04)] md:-right-10 md:w-[50%] md:p-6">
+              <AsciiClover className="text-[clamp(4.5px,0.62vw,8.5px)] text-ink/85" />
+              <p className={`${mono} mt-4 flex justify-between text-muted`}>
+                <span>Fig. 49</span>
+                <span className="hidden sm:inline">4 · 9 · 4 · 9</span>
+              </p>
             </div>
           </div>
-          <div className="md:col-span-5 md:col-start-8 lg:pl-8">
-            <h2 className="f-serif text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">No experience needed to start. Plenty needed to finish.</h2>
+
+          <div className="pt-16 md:col-span-5 md:col-start-8 md:pt-0 lg:pl-8">
+            <p className={`${mono} text-muted`}>How a season runs</p>
+            <h2 className="f-serif mt-6 text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">
+              Built by students. Judged by people who build for a living.
+            </h2>
             <p className="mt-8 text-[1.04rem] leading-relaxed text-ink/80">
-              The season opens with workshops and mentors, so a team that has never trained a model can still get
-              one working. Then teams build through the spring, and finalists present what they made in person.
+              Workshops and mentors open up before the build begins, so nobody needs experience to start. Teams spend
+              the season making something that actually works, then finalists present it in person to judges from
+              industry and research.
             </p>
-            <p className="mt-4 text-[0.95rem] text-muted">Dates, venue and prizes will be announced before registration opens.</p>
+            <p className={`${mono} mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-ink/60`}>
+              <span>learn</span>
+              <span aria-hidden className="text-faint">───&gt;</span>
+              <span>build</span>
+              <span aria-hidden className="text-faint">───&gt;</span>
+              <span>pitch</span>
+            </p>
           </div>
         </div>
       </section>
@@ -212,7 +257,8 @@ export default function Home() {
       <section id="story" className={`${wrap} scroll-mt-24 pb-28 pt-28 md:pb-40 md:pt-40`}>
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <h2 className="f-serif max-w-[17ch] text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.04]">
+            <p className={`${mono} text-muted`}>Where it started</p>
+            <h2 className="f-serif mt-6 max-w-[17ch] text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.04]">
               Before it was Frontier 49, it was one library in Surrey.
             </h2>
           </div>
@@ -231,10 +277,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="mt-16 grid grid-cols-3 gap-3 sm:gap-8 md:mt-24">
+        <div className="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-8 md:mt-24">
           {FRAMES.map((f) => (
             <Link key={f.src} href="/recap" className={`group block ${f.cls}`}>
-              <p className={`${mono} mb-3 hidden leading-[1.6] text-muted sm:block`}>
+              <p className={`${mono} mb-3 leading-[1.6] text-muted`}>
                 {f.top}
                 <br />
                 <span className="text-ink">{f.bottom}</span>

@@ -20,7 +20,7 @@ npm run build
 | Exec-team application link (Tally) | `JOIN_URL` in `lib/site.ts` |
 | Exec roles | `ROLES` in `lib/site.ts` |
 | Footer mountains | `components/AsciiMountains.tsx` (canvas; redraws only near the pointer, idle otherwise) |
-| Problem ideas | `IDEAS` in `lib/site.ts` (examples, not official challenges) |
+| Partners / schools | `ORGS` in `components/Marquee.tsx` (all placeholder names now) |
 | 2026 recap photos | `public/recap/` + `RECAP_PHOTOS` in `lib/recap.ts` |
 
 Fonts are self-hosted from `app/fonts/` (Fraunces variable, Inclusive Sans), both SIL OFL.
