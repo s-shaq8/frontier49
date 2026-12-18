@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inclusive), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #161614;
+  --color-muted: #6a6a63;
+  --color-line: #e6e5df;
+  --color-paper: #ffffff;
+  --color-moss: #3f5a3c;
+
+  --tracking-display: -0.028em;
+  --tracking-heading: -0.022em;
+}
+
+html {
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fraunces: keep the soft, upright display cut that matches the Canva lockup. */
+.font-serif {
+  font-optical-sizing: auto;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
