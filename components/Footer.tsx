@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Lockup } from "./Logo";
 import { AsciiMountains } from "./AsciiMountains";
-import { APPLY_URL, JOIN_HREF } from "@/lib/site";
+import { JOIN_URL, NEW_TAB } from "@/lib/site";
 
 const mono = "mono text-[0.7rem] uppercase tracking-[0.12em]";
 
@@ -30,8 +30,8 @@ export function Footer() {
             <div>
               <p className={`${mono} text-faint`}>Get involved</p>
               <ul className="mt-5 space-y-3 text-[0.98rem]">
-                <li><Link href={JOIN_HREF} className="text-ink/75 hover:text-ink">Join the team</Link></li>
-                <li><a href={APPLY_URL} className="text-ink/75 hover:text-ink">Apply</a></li>
+                <li><a href={JOIN_URL} {...NEW_TAB} className="text-ink/75 hover:text-ink">Join the team</a></li>
+                <li><Link href="/#team" className="text-ink/75 hover:text-ink">Exec roles</Link></li>
               </ul>
             </div>
           </div>

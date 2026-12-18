@@ -1,8 +1,6 @@
-// PLACEHOLDER: swap APPLY_URL for the real exec-team application form (e.g. a Tally link) when it exists.
-export const APPLY_URL = "#apply-form-coming-soon";
-
-// Primary CTA site-wide. Points at the team section, which explains the roles and links to APPLY_URL.
-export const JOIN_HREF = "/#team";
+// Primary CTA site-wide: the exec-team application form (Tally). Always opens in a new tab.
+export const JOIN_URL = "https://tally.so/r/yXyorx";
+export const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export const EVENT = {
   season: "Spring 2027",

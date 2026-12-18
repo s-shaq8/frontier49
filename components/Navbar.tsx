@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LogoLink } from "./Logo";
-import { JOIN_HREF } from "@/lib/site";
+import { JOIN_URL, NEW_TAB } from "@/lib/site";
 
 const LINKS = [
   { href: "/#competition", label: "Competition" },
@@ -77,15 +77,16 @@ export function Navbar() {
           >
             Recap
           </Link>
-          <Link
-            href={JOIN_HREF}
+          <a
+            href={JOIN_URL}
+            {...NEW_TAB}
             className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-ink py-2.5 pl-4 pr-3.5 text-[0.88rem] font-medium text-paper transition-colors hover:bg-ink/85"
           >
             Join the team
             <span aria-hidden className="mono text-[0.8rem] text-paper/60 transition-transform group-hover:translate-x-0.5">
               -&gt;
             </span>
-          </Link>
+          </a>
         </div>
       </nav>
     </header>

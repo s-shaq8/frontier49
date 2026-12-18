@@ -7,7 +7,7 @@ import { Clover } from "@/components/Clover";
 import { AsciiClover } from "@/components/AsciiClover";
 import { AsciiRidge } from "@/components/AsciiRidge";
 import { Badge } from "@/components/Badge";
-import { APPLY_URL, EVENT, JOIN_HREF, PHOTOS, ROLES } from "@/lib/site";
+import { EVENT, JOIN_URL, NEW_TAB, PHOTOS, ROLES } from "@/lib/site";
 
 const wrap = "mx-auto max-w-[1280px] px-6 md:px-10";
 const mono = "mono text-[0.7rem] uppercase tracking-[0.12em]";
@@ -89,9 +89,9 @@ export default function Home() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Link href={JOIN_HREF} className={btnInk}>
+            <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
               Join the team <Arrow />
-            </Link>
+            </a>
             <Link href="#competition" className={btnLine}>
               How it works
             </Link>
@@ -240,7 +240,8 @@ export default function Home() {
             {ROLES.map((r) => (
               <li key={r.name} className="group border-b border-ink/10">
                 <a
-                  href={APPLY_URL}
+                  href={JOIN_URL}
+                  {...NEW_TAB}
                   className="grid grid-cols-[3.2rem_1fr_auto] items-center gap-x-4 gap-y-2 py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] md:gap-x-8 md:py-9"
                 >
                   <span aria-hidden className="mono text-[0.85rem] text-faint transition-colors group-hover:text-ink">
@@ -266,8 +267,8 @@ export default function Home() {
               Grades 8 to 12, anywhere in BC. Applications are short: who you are, which role, and one problem
               you&rsquo;d want a team to take on.
             </p>
-            <a href={APPLY_URL} className={btnInk}>
-              Apply to the exec team <Arrow />
+            <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
+              Join the team <Arrow />
             </a>
           </div>
         </div>
@@ -331,12 +332,13 @@ export default function Home() {
             <p className="mt-6 max-w-[40ch] rounded-2xl bg-white/75 px-5 py-3 text-[1.02rem] leading-relaxed text-ink/80 backdrop-blur-md">
               Logistics, sponsorships, outreach, design and tech. Pick a role and make Spring 2027 happen.
             </p>
-            <Link
-              href={JOIN_HREF}
+            <a
+              href={JOIN_URL}
+              {...NEW_TAB}
               className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5"
             >
               Join the team <Arrow />
-            </Link>
+            </a>
           </div>
           <AsciiRidge className="absolute inset-x-0 bottom-0 text-white/70" />
         </div>
