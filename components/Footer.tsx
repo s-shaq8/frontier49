@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Lockup } from "./Logo";
-import { Parallel } from "./Parallel";
 import { SIGNUP_URL } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-[1400px] px-6 pb-10 pt-24 md:px-12">
-      <div className="flex flex-col justify-between gap-14 md:flex-row md:items-end">
-        <Link href="/" aria-label="Frontier 49 home" className="text-[clamp(4rem,10vw,8rem)] text-ink">
+    <footer className="mx-auto max-w-[1280px] px-6 pb-10 pt-28 md:px-10">
+      <div className="flex flex-col justify-between gap-12 md:flex-row md:items-end">
+        <Link href="/" aria-label="Frontier 49 home" className="text-[clamp(3.5rem,8vw,6.5rem)] text-ink">
           <Lockup short />
         </Link>
         <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[0.95rem] text-muted">
@@ -15,10 +14,10 @@ export function Footer() {
           <li><a href={SIGNUP_URL} className="hover:text-ink">Register interest</a></li>
         </ul>
       </div>
-      <div className="mt-14">
-        <Parallel left={`© ${new Date().getFullYear()} Frontier 49`} right="49°N · British Columbia" />
+      <div className="mono mt-14 flex flex-col gap-2 border-t border-line pt-5 text-[0.72rem] uppercase tracking-[0.08em] text-muted sm:flex-row sm:justify-between">
+        <span>© {new Date().getFullYear()} Frontier 49 · Formerly the Surrey AI Youth Summit</span>
+        <span>49°00′N · British Columbia</span>
       </div>
-      <p className="mt-4 text-[0.85rem] text-muted">Formerly the Surrey AI Youth Summit.</p>
     </footer>
   );
 }

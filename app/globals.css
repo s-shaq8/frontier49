@@ -3,11 +3,14 @@
 @theme {
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-inclusive), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 
   --color-ink: #161614;
-  --color-muted: #6a6a63;
-  --color-line: #e6e5df;
+  --color-muted: #6f6f68;
+  --color-faint: #b9b8b1;
+  --color-line: #e7e6e0;
   --color-paper: #ffffff;
+  --color-mist: #f1f0ec;
 }
 
 html {
@@ -22,15 +25,40 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Fraunces as set in the Canva lockup: regular weight, soft terminals,
-   moderate contrast (mid optical size, not the hairline 144 cut). */
-.f-serif {
-  text-wrap: balance;
+/* Fraunces, matched to Sakit's lockup PNG: opsz 144, SOFT 50, upright (no WONK). */
+.f-lockup {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-optical-sizing: none;
-  font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 0;
-  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.01em;
+  word-spacing: -0.07em;
+}
+
+/* Headings: same cut, a touch lighter for long lines, tight tracking. */
+.f-serif {
+  font-family: var(--font-serif);
+  font-weight: 420;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Film grain over blurred photos. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/grain.png");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.28;
+  pointer-events: none;
 }
 
 @keyframes marquee {
