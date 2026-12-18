@@ -57,7 +57,7 @@ export function Navbar() {
             : "border-transparent bg-white/60"
         }`}
       >
-        <LogoLink className="shrink-0 text-[1.18rem] text-ink" />
+        <LogoLink className="shrink-0 text-[1.3rem] text-ink md:text-[1.42rem]" />
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>

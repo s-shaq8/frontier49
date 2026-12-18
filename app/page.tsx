@@ -46,24 +46,19 @@ export default function Home() {
 
       {/* ───────── Hero: framed, left-aligned, type does the work ───────── */}
       <section className="p-2.5 md:p-4">
-        <div className="relative flex min-h-[calc(100svh-1.25rem)] flex-col justify-between overflow-hidden rounded-[22px] border border-line bg-white px-6 pb-8 pt-28 md:min-h-[calc(100svh-2rem)] md:rounded-[28px] md:px-12 md:pb-12 md:pt-32">
-          <div className={`${mono} flex flex-wrap justify-between gap-x-8 gap-y-2 text-muted`}>
-            <span>Spring 2027 · Grades 8–12</span>
-            <span>Open to every school in British Columbia</span>
-          </div>
-
+        <div className="relative flex min-h-[calc(100svh-1.25rem)] flex-col justify-end overflow-hidden rounded-[22px] border border-line bg-white px-6 pb-8 pt-28 md:min-h-[calc(100svh-2rem)] md:rounded-[28px] md:px-12 md:pb-12 md:pt-32">
           <div aria-hidden className="pointer-events-none absolute right-12 top-[25%] hidden w-[min(23vw,330px)] lg:block">
             <AsciiClover className="text-[clamp(4.5px,0.48vw,7px)] text-ink/[0.45]" />
           </div>
 
-          <div className="relative mt-16">
+          <div className="relative">
             <h1 className="f-serif text-[clamp(3.2rem,6vw,7rem)] leading-[0.95] tracking-[-0.03em] text-ink">
               <span className="block">No code. No&nbsp;experience.</span>
               <span className="block">Just build something with AI.</span>
             </h1>
             <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
               <p className="max-w-[44ch] text-[1.08rem] leading-relaxed text-ink/70 md:col-span-6 md:text-[1.18rem]">
-                Frontier 49 is an AI competition for BC students in grades 8 to 12. You don&rsquo;t need to know how to
+                Frontier 49 is an AI competition for BC students in grades 8 to 12, coming spring 2027. You don&rsquo;t need to know how to
                 code or have used AI before. Team up, try something new, and find out AI is a lot less scary than it
                 sounds.
               </p>
@@ -84,10 +79,7 @@ export default function Home() {
 
       {/* ───────── The competition ───────── */}
       <section id="competition" className={`${wrap} scroll-mt-24 pb-28 pt-8 md:pb-40 md:pt-12`}>
-        <p className={`${mono} flex items-center gap-2 text-muted`}>
-          <Clover className="h-3 w-auto text-ink" /> The competition
-        </p>
-        <h2 className="f-serif mt-8 text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[1.04]">
+        <h2 className="f-serif text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[1.04]">
           From the 49th{" "}
           <span className="whitespace-nowrap">
             parallel
@@ -148,8 +140,7 @@ export default function Home() {
           </div>
 
           <div className="pt-16 md:col-span-5 md:col-start-8 md:pt-0 lg:pl-8">
-            <p className={`${mono} text-muted`}>How it works</p>
-            <h2 className="f-serif mt-6 text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">
+            <h2 className="f-serif text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">
               Start with zero experience. Leave knowing AI isn&rsquo;t scary.
             </h2>
             <p className="mt-8 text-[1.04rem] leading-relaxed text-ink/80">
@@ -172,10 +163,7 @@ export default function Home() {
         <div className={wrap}>
           <div className="grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <p className={`${mono} flex items-center gap-2 text-muted`}>
-                <span aria-hidden className="text-ink">[+]</span> Now recruiting · executive team
-              </p>
-              <h2 className="f-serif mt-7 text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.02]">
+              <h2 className="f-serif text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.02]">
                 Frontier 49 is run by students. We need a few more.
               </h2>
             </div>
@@ -227,8 +215,7 @@ export default function Home() {
       <section id="story" className={`${wrap} scroll-mt-24 pb-28 pt-28 md:pb-40 md:pt-40`}>
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className={`${mono} text-muted`}>Where it started</p>
-            <h2 className="f-serif mt-6 max-w-[17ch] text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.04]">
+            <h2 className="f-serif max-w-[17ch] text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.04]">
               Before it was Frontier 49, it was one library in Surrey.
             </h2>
           </div>
