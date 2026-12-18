@@ -15,7 +15,7 @@ export function Footer() {
               <Lockup />
             </Link>
             <p className="mt-6 max-w-[36ch] text-[1rem] leading-relaxed text-muted">
-              BC&rsquo;s AI competition for grades 8 to 12. Run by students at the Fleetwood Park AI Club.
+              An AI competition for BC students in grades 8 to 12. No experience needed. Run by students at the Fleetwood Park AI Club.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 md:col-span-5 md:col-start-8">

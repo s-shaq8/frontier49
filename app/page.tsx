@@ -57,13 +57,15 @@ export default function Home() {
           </div>
 
           <div className="relative mt-16">
-            <h1 className="f-serif max-w-[16ch] text-[clamp(3.4rem,9vw,10rem)] leading-[0.9] tracking-[-0.03em] text-ink">
-              Build the AI your community needs.
+            <h1 className="f-serif text-[clamp(3.2rem,6vw,7rem)] leading-[0.95] tracking-[-0.03em] text-ink">
+              <span className="block">No code. No&nbsp;experience.</span>
+              <span className="block">Just build something with AI.</span>
             </h1>
             <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
               <p className="max-w-[44ch] text-[1.08rem] leading-relaxed text-ink/70 md:col-span-6 md:text-[1.18rem]">
-                Frontier 49 is BC&rsquo;s AI competition for high school students. Find a problem you can see from
-                your own street, build an AI tool that actually fixes it, and bring it to the finals.
+                Frontier 49 is an AI competition for BC students in grades 8 to 12. You don&rsquo;t need to know how to
+                code or have used AI before. Team up, try something new, and find out AI is a lot less scary than it
+                sounds.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-6 md:justify-end">
                 <Link href="#competition" className="text-[0.95rem] text-ink underline decoration-ink/25 underline-offset-[6px] hover:decoration-ink">
@@ -106,13 +108,13 @@ export default function Home() {
 
         <div className="mt-16 grid gap-10 text-[1.06rem] leading-relaxed text-ink/80 md:mt-24 md:grid-cols-12">
           <p className="md:col-span-4 md:col-start-5">
-            Teams of students pick a problem that matters where they live: a bus route that never shows up, a
-            language their grandparents speak and nobody is teaching, a creek nobody is measuring. Then they use AI
-            to do something about it.
+            You don&rsquo;t have to be a programmer, a math person or a tech person. Pick an idea you like, a study
+            helper, a game, something for your club, and we&rsquo;ll show you how to make it with AI, one step at a
+            time.
           </p>
           <p className="md:col-span-4">
-            It&rsquo;s built for curious people, not only coders. If you can spot a problem and you want to try
-            fixing it, there&rsquo;s a place for you on a team.
+            Never done anything like this? That&rsquo;s fine. That&rsquo;s exactly who it&rsquo;s for. If
+            you&rsquo;re even a little curious, there&rsquo;s a place for you on a team.
           </p>
         </div>
       </section>
@@ -146,21 +148,20 @@ export default function Home() {
           </div>
 
           <div className="pt-16 md:col-span-5 md:col-start-8 md:pt-0 lg:pl-8">
-            <p className={`${mono} text-muted`}>How a season runs</p>
+            <p className={`${mono} text-muted`}>How it works</p>
             <h2 className="f-serif mt-6 text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">
-              Built by students. Judged by people who build for a living.
+              Start with zero experience. Leave knowing AI isn&rsquo;t scary.
             </h2>
             <p className="mt-8 text-[1.04rem] leading-relaxed text-ink/80">
-              Workshops and mentors open up before the build begins, so nobody needs experience to start. Teams spend
-              the season making something that actually works, then finalists present it in person to judges from
-              industry and research.
+              The season starts with beginner workshops and mentors who walk you through the basics. Then your team
+              makes something together, with help whenever you get stuck. Finalists show what they made in person.
             </p>
             <p className={`${mono} mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-ink/60`}>
               <span>learn</span>
               <span aria-hidden className="text-faint">───&gt;</span>
-              <span>build</span>
+              <span>try</span>
               <span aria-hidden className="text-faint">───&gt;</span>
-              <span>pitch</span>
+              <span>show</span>
             </p>
           </div>
         </div>
@@ -212,8 +213,8 @@ export default function Home() {
 
           <div id="apply" className="mt-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[44ch] text-[1rem] text-ink/70">
-              Grades 8 to 12, anywhere in BC. Applications are short: who you are, which role, and one problem
-              you&rsquo;d want a team to take on.
+              Grades 8 to 12, anywhere in BC. Applications are short: who you are, which role, and why you
+              want to help.
             </p>
             <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
               Join the team <Arrow />
@@ -275,10 +276,10 @@ export default function Home() {
           <div className="relative z-10 flex flex-col items-center">
             <Clover className="h-8 w-auto text-ink md:h-9" />
             <h2 className="f-serif mt-6 max-w-[14ch] text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.02]">
-              Help build BC&rsquo;s AI competition.
+              Help more students try AI.
             </h2>
             <p className="mt-5 max-w-[38ch] rounded-2xl bg-white/75 px-5 py-3 text-[0.98rem] leading-relaxed text-ink/80 backdrop-blur-md">
-              Logistics, sponsorships, outreach, design and tech. Pick a role and make Spring 2027 happen.
+              We need people for logistics, sponsorships, outreach, design and tech. No experience needed here either.
             </p>
             <a
               href={JOIN_URL}
