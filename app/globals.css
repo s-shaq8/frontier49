@@ -25,14 +25,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Fraunces, matched to Sakit's lockup PNG: opsz 144, SOFT 50, upright (no WONK). */
+/* Wordmark: the same Fraunces as the headings (500, opsz 60, SOFT 100), with tracking measured off
+   Sakit's Canva lockup (frontier49-wordmark-black.png) so the letters sit as tight as they do there. */
 .f-lockup {
   font-family: var(--font-serif);
   font-weight: 500;
   font-optical-sizing: none;
-  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
-  letter-spacing: -0.01em;
-  word-spacing: -0.07em;
+  font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.063em;
+  word-spacing: -0.003em;
 }
 
 /* Headings: medium 500, soft, moderate contrast (mid optical size), tight tracking. */
