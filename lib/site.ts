@@ -48,3 +48,19 @@ export const ROLES = [
     glyph: "</>",
   },
 ] as const;
+
+// Example project prompts for the "Problems worth stealing" index. Illustrations, not official challenges.
+export const IDEAS = [
+  { tag: "City", text: "A bus tracker for the routes the transit app always gets wrong." },
+  { tag: "Interior", text: "Reading smoke forecasts so coaches know when to move practice inside." },
+  { tag: "Anywhere", text: "A flashcard tutor for a language your grandparents speak and school doesn't teach." },
+  { tag: "Coast", text: "Counting salmon in a local creek from trail-cam footage." },
+  { tag: "Anywhere", text: "Sorting what actually goes in your town's recycling, from one photo." },
+  { tag: "North", text: "Flagging icy stretches on a rural school bus route before the bus leaves." },
+  { tag: "City", text: "Turning city council agendas into a two-minute summary for students." },
+  { tag: "Anywhere", text: "Matching food bank surplus with the families who need it that week." },
+  { tag: "Coast", text: "Spotting invasive plants along a trail with a phone camera." },
+  { tag: "Anywhere", text: "A study planner that works around part-time job shifts." },
+  { tag: "City", text: "Helping newcomer families fill out school forms in their own language." },
+  { tag: "Interior", text: "Telling a community garden which plots need water today." },
+] as const;
