@@ -35,13 +35,13 @@ body {
   word-spacing: -0.07em;
 }
 
-/* Headings: same cut, a touch lighter for long lines, tight tracking. */
+/* Headings: medium 500, soft, moderate contrast (mid optical size), tight tracking. */
 .f-serif {
   font-family: var(--font-serif);
-  font-weight: 420;
+  font-weight: 500;
   font-optical-sizing: none;
-  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
-  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -57,9 +57,24 @@ body {
   background-image: url("/textures/grain.png");
   background-size: 220px 220px;
   mix-blend-mode: overlay;
-  opacity: 0.28;
+  opacity: 0.16;
   pointer-events: none;
 }
+
+@keyframes ridge {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ridge-track { animation: ridge 90s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.badge-spin { animation: spin 40s linear infinite; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
+  50% { transform: translate3d(-2.5%, 0, 0) scale(1.08); }
+}
+.photo-drift { animation: drift 28s ease-in-out infinite; }
 
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -68,5 +83,5 @@ body {
 .marquee-track { animation: marquee 50s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track, .ridge-track, .badge-spin, .photo-drift { animation: none; }
 }
