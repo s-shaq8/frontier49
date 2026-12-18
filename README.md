@@ -15,9 +15,11 @@ npm run build
 | What | Where |
 | --- | --- |
 | Clover mark | real files in `public/brand/` (from Sakit). `components/clover-path.ts` holds the web SVG path; the lockup is built in code in `components/Logo.tsx` |
-| Motion-blur photos | put files in `public/photos/`, update `HERO_PHOTO` / `BAND_PHOTO` in `app/page.tsx` (now blurred 2026 crowd shots) |
+| Motion-blur photos | `public/photos/` (Sakit's photos from Drive; #5 cropped of its grey bars). Registered in `PHOTOS` in `lib/site.ts`. next/image serves AVIF/WebP |
 | ASCII clover | regenerate `lib/ascii-clover.ts` if the clover changes |
-| Interest form link | `SIGNUP_URL` in `lib/site.ts` |
+| Exec-team application link | `APPLY_URL` in `lib/site.ts` (**placeholder**) |
+| Exec roles | `ROLES` in `lib/site.ts` |
+| Footer mountains | `components/AsciiMountains.tsx` (canvas; redraws only near the pointer, idle otherwise) |
 | Partners / schools | `ORGS` in `components/Marquee.tsx` (all placeholder names now) |
 | 2026 recap photos | `public/recap/` + `RECAP_PHOTOS` in `lib/recap.ts` |
 

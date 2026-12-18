@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PillNav } from "@/components/PillNav";
+import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RECAP_PHOTOS } from "@/lib/recap";
 
@@ -12,11 +12,9 @@ export const metadata: Metadata = {
 export default function RecapPage() {
   return (
     <>
-      <div className="flex justify-center pt-5">
-        <PillNav />
-      </div>
+      <Navbar />
       <main className="mx-auto max-w-[1280px] px-6 pb-10 md:px-10">
-        <section className="flex flex-col items-center pb-20 pt-24 text-center md:pb-28 md:pt-32">
+        <section className="flex flex-col items-center pb-20 pt-36 text-center md:pb-28 md:pt-44">
           <p className="mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">2026 · Surrey, BC</p>
           <h1 className="f-serif mt-8 max-w-[14ch] text-[clamp(2.6rem,6.2vw,5.6rem)] leading-[1.02]">
             The Surrey AI Youth Summit, 2026.

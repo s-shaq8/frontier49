@@ -24,7 +24,7 @@ const inclusive = localFont({
 export const metadata: Metadata = {
   title: "Frontier 49: BC's AI competition for grades 8–12",
   description:
-    "The Surrey AI Youth Summit is back as Frontier 49, a BC-wide AI competition for students in grades 8 to 12. Spring 2027.",
+    "Build the AI your community needs. Frontier 49 is BC's AI competition for students in grades 8 to 12. Spring 2027.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

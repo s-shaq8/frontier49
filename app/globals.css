@@ -85,3 +85,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .ridge-track, .badge-spin, .photo-drift { animation: none; }
 }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
