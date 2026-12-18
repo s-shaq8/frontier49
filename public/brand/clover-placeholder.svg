@@ -1,0 +1,9 @@
+<!-- PLACEHOLDER clover. Replace with Sakit's clover SVG (public/brand/clover.svg). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#3f5a3c">
+  <g transform="translate(50 50)">
+    <path id="leaf" d="M0 -4 C -6 -14 -22 -18 -24 -30 C -26 -42 -12 -48 0 -38 C 12 -48 26 -42 24 -30 C 22 -18 6 -14 0 -4 Z"/>
+    <use href="#leaf" transform="rotate(90)"/>
+    <use href="#leaf" transform="rotate(180)"/>
+    <use href="#leaf" transform="rotate(270)"/>
+  </g>
+</svg>
