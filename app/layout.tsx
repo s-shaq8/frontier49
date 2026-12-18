@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
+// Full Fraunces variable font (opsz, wght, SOFT, WONK axes), self-hosted.
 const fraunces = localFont({
-  src: [
-    { path: "./fonts/fraunces-latin-opsz-normal.woff2", weight: "100 900", style: "normal" },
-    { path: "./fonts/fraunces-latin-opsz-italic.woff2", weight: "100 900", style: "italic" },
-  ],
+  src: "./fonts/fraunces-latin-full-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
 });

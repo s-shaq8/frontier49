@@ -14,8 +14,8 @@ npm run build
 
 | What | Where |
 | --- | --- |
-| Clover mark | drop `public/brand/clover.svg`, update `CLOVER_SRC` in `components/Logo.tsx` |
-| Motion-blur photos | put files in `public/photos/`, pass `src` to each `<BlurField>` in `app/page.tsx` |
+| Clover mark | drop black + white SVGs in `public/brand/`, update `CLOVER` in `components/Logo.tsx` (lockup is built in code) |
+| Motion-blur photos | put files in `public/photos/`, update `HERO_PHOTO` / `BAND_PHOTO` in `app/page.tsx` (now blurred 2026 crowd shots) |
 | Interest form link | `SIGNUP_URL` in `lib/site.ts` |
 | Partners / schools | `ORGS` in `components/Marquee.tsx` (all placeholder names now) |
 | 2026 recap photos | `public/recap/` + `RECAP_PHOTOS` in `lib/recap.ts` |
