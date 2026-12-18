@@ -33,14 +33,6 @@ function PhotoPill({ src, className = "" }: { src: string; className?: string })
   );
 }
 
-const STRIP = [
-  { p: PHOTOS.diagonal, tag: "//// wind", cls: "h-[300px] md:h-[440px]", pos: "object-[50%_40%]" },
-  { p: PHOTOS.daisies, tag: "~~ drift", cls: "h-[260px] md:h-[340px] md:mt-24", pos: "object-center" },
-  { p: PHOTOS.marigolds, tag: ":: bloom", cls: "h-[320px] md:h-[400px] md:mt-8", pos: "object-center" },
-  { p: PHOTOS.hills, tag: "^^ ridge", cls: "h-[280px] md:h-[360px] md:mt-36", pos: "object-[50%_60%]" },
-  { p: PHOTOS.field, tag: "--> pass", cls: "h-[300px] md:h-[420px] md:mt-14", pos: "object-[50%_45%]" },
-];
-
 const FRAMES = [
   { src: "/duotone/crowd.webp", top: "June 23, 2026", bottom: "A full library", cls: "sm:mt-0" },
   { src: "/duotone/keynote.webp", top: "Keynote", bottom: "AI and you", cls: "sm:mt-24" },
@@ -83,29 +75,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ───────── Photo strip: staggered motion-blur frames with ASCII tags ───────── */}
-      <section aria-label="Photographs" className="pt-16 md:pt-24">
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-10 xl:mx-auto xl:max-w-[1440px]">
-          {STRIP.map(({ p, tag, cls, pos }, i) => (
-            <figure key={p.src} className={`group relative w-[68vw] shrink-0 snap-center sm:w-[42vw] md:w-auto ${cls}`}>
-              <div className="grain relative h-full overflow-hidden rounded-[14px]">
-                <Image
-                  src={p.src}
-                  alt=""
-                  fill
-                  priority={i < 2}
-                  sizes="(min-width: 768px) 20vw, 70vw"
-                  className={`object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06] ${pos}`}
-                />
-              </div>
-              <figcaption className={`${mono} absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-ink/70 backdrop-blur-sm`}>
-                {tag}
-              </figcaption>
-            </figure>
-          ))}
         </div>
       </section>
 
@@ -299,22 +268,22 @@ export default function Home() {
       </section>
 
       {/* ───────── Close: photo panel ───────── */}
-      <section className="p-2.5 md:p-4">
-        <div className="grain relative flex min-h-[88svh] flex-col items-center overflow-hidden rounded-[22px] px-6 pt-16 text-center md:rounded-[28px] md:pt-20">
-          <Image src={PHOTOS.hills.src} alt="" fill sizes="100vw" className="photo-drift object-cover object-[50%_0%]" />
+      <section className="flex justify-center px-2.5 py-10 md:px-4 md:py-16">
+        <div className="grain relative flex min-h-[56svh] w-full flex-col items-center overflow-hidden rounded-[22px] px-6 pb-20 pt-12 text-center md:min-h-[50svh] md:w-[50vw] md:min-w-[620px] md:rounded-[26px] md:pt-14">
+          <Image src={PHOTOS.hills.src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="photo-drift object-cover object-[50%_0%]" />
           <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-white/60 via-white/25 to-transparent" />
           <div className="relative z-10 flex flex-col items-center">
-            <Clover className="h-10 w-auto text-ink md:h-12" />
-            <h2 className="f-serif mt-8 max-w-[14ch] text-[clamp(2.6rem,6vw,5.6rem)] leading-[1.0]">
+            <Clover className="h-8 w-auto text-ink md:h-9" />
+            <h2 className="f-serif mt-6 max-w-[14ch] text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.02]">
               Help build BC&rsquo;s AI competition.
             </h2>
-            <p className="mt-6 max-w-[40ch] rounded-2xl bg-white/75 px-5 py-3 text-[1.02rem] leading-relaxed text-ink/80 backdrop-blur-md">
+            <p className="mt-5 max-w-[38ch] rounded-2xl bg-white/75 px-5 py-3 text-[0.98rem] leading-relaxed text-ink/80 backdrop-blur-md">
               Logistics, sponsorships, outreach, design and tech. Pick a role and make Spring 2027 happen.
             </p>
             <a
               href={JOIN_URL}
               {...NEW_TAB}
-              className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5"
+              className="group mt-5 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5"
             >
               Join the team <Arrow />
             </a>
