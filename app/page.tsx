@@ -1,131 +1,284 @@
-import { Nav } from "@/components/Nav";
+import Image from "next/image";
+import Link from "next/link";
+import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { BlurField } from "@/components/BlurField";
 import { Marquee } from "@/components/Marquee";
-import { CLOVER_SRC } from "@/components/Logo";
-import { EVENT, SIGNUP_URL } from "@/lib/site";
+import { Clover } from "@/components/Clover";
+import { AsciiClover } from "@/components/AsciiClover";
+import { AsciiRidge } from "@/components/AsciiRidge";
+import { JOIN_URL, NEW_TAB, PHOTOS, ROLES } from "@/lib/site";
 
-const FACTS = [
-  { label: "Who", value: "Students in grades 8–12 from any school in BC" },
-  { label: "When", value: "Spring 2027, exact dates to be announced" },
-  { label: "Format", value: "Teams of 1–4 build and present an AI project" },
-  { label: "Cost", value: "Free to enter" },
-];
+const wrap = "mx-auto max-w-[1280px] px-6 md:px-10";
+const mono = "mono text-[0.7rem] uppercase tracking-[0.12em]";
+const btnInk =
+  "group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[0.95rem] font-medium text-paper transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-ink/85";
 
-const STEPS = [
-  {
-    n: "01",
-    title: "Register",
-    body: "Sign up solo or as a team. No prior experience needed: we share starter resources and workshops before the build period opens.",
-  },
-  {
-    n: "02",
-    title: "Build",
-    body: "Pick a real problem in your school, community or the land around you, and build something with AI that addresses it.",
-  },
-  {
-    n: "03",
-    title: "Present",
-    body: "Finalists present to a panel of judges from industry and academia at the in-person finale. Placeholder copy, details to come.",
-  },
+function Arrow() {
+  return (
+    <span aria-hidden className="mono text-[0.85em] opacity-60 transition-transform group-hover:translate-x-0.5">
+      -&gt;
+    </span>
+  );
+}
+
+// Inline photo "pill" set inside a headline.
+function PhotoPill({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`relative mx-[0.12em] inline-block h-[0.78em] w-[1.9em] overflow-hidden rounded-full align-[-0.06em] ${className}`}
+    >
+      <Image src={src} alt="" fill sizes="220px" className="object-cover" />
+    </span>
+  );
+}
+
+const FRAMES = [
+  { src: "/duotone/crowd.webp", top: "June 23, 2026", bottom: "A full library", cls: "sm:mt-0" },
+  { src: "/duotone/keynote.webp", top: "Keynote", bottom: "AI and you", cls: "sm:mt-24" },
+  { src: "/duotone/presenting.webp", top: "Finals", bottom: "Teams present", cls: "sm:mt-10" },
 ];
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Navbar />
 
-      <main>
-        {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:px-10 md:pb-24 md:pt-28">
-          <p className="mb-8 text-[1.05rem] text-muted">
-            The Surrey AI Youth Summit is back as Frontier 49.
-          </p>
-          <h1
-            className="flex items-center gap-[0.22em] font-serif text-[clamp(3.5rem,11vw,9.5rem)] leading-[0.92] tracking-display"
-            style={{ fontVariationSettings: '"opsz" 144', fontWeight: 480 }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={CLOVER_SRC} alt="" className="h-[0.82em] w-[0.82em] shrink-0" />
-            Frontier 49
-          </h1>
-          <p className="mt-10 max-w-2xl text-[clamp(1.25rem,2.2vw,1.6rem)] leading-snug">
-            A province-wide AI competition where BC&rsquo;s students build what comes next.
-          </p>
-          <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[0.98rem] text-muted">
-              {EVENT.season} <span aria-hidden>·</span> {EVENT.region} <span aria-hidden>·</span> {EVENT.grades}
-            </p>
-            <a
-              id="interest"
-              href={SIGNUP_URL}
-              className="inline-flex w-fit items-center rounded-full bg-ink px-6 py-3 text-[0.98rem] font-medium text-paper transition-opacity hover:opacity-85"
-            >
-              Register interest
-            </a>
+      {/* ───────── Hero: framed, left-aligned, type does the work ───────── */}
+      <section className="p-2.5 md:p-4">
+        <div className="relative flex min-h-[calc(100svh-1.25rem)] flex-col justify-end overflow-hidden rounded-[22px] border border-line bg-white px-6 pb-8 pt-28 md:min-h-[calc(100svh-2rem)] md:rounded-[28px] md:px-12 md:pb-12 md:pt-32">
+          <div aria-hidden className="pointer-events-none absolute right-12 top-[25%] hidden w-[min(23vw,330px)] lg:block">
+            <AsciiClover className="text-[clamp(4.5px,0.48vw,7px)] text-ink/[0.45]" />
           </div>
-        </section>
 
-        {/* Full-bleed photo */}
-        <BlurField palette="fern" className="h-[62vh] min-h-[360px] w-full" />
+          <div className="relative">
+            <h1 className="f-serif text-[clamp(3.2rem,6vw,7rem)] leading-[0.95] tracking-[-0.03em] text-ink">
+              <span className="block">No code. No&nbsp;experience.</span>
+              <span className="block">Just build something with AI.</span>
+            </h1>
+            <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
+              <p className="max-w-[44ch] text-[1.08rem] leading-relaxed text-ink/70 md:col-span-6 md:text-[1.18rem]">
+                Frontier 49 is an AI competition for BC students in grades 8 to 12, coming spring 2027. You don&rsquo;t need to know how to
+                code or have used AI before. Team up, try something new, and find out AI is a lot less scary than it
+                sounds.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-6 md:justify-end">
+                <Link href="#competition" className="text-[0.95rem] text-ink underline decoration-ink/25 underline-offset-[6px] hover:decoration-ink">
+                  How it works
+                </Link>
+                <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
+                  Join the team <Arrow />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <Marquee />
+      <Marquee />
 
-        {/* About */}
-        <section id="about" className="mx-auto max-w-6xl border-t border-line px-6 py-24 md:px-10 md:py-32">
-          <div className="grid gap-14 md:grid-cols-[1fr_1fr] md:gap-20">
-            <div>
-              <h2
-                className="font-serif text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.02] tracking-heading"
-                style={{ fontVariationSettings: '"opsz" 96', fontWeight: 450 }}
-              >
-                One competition for every corner of the province.
-              </h2>
-              <p className="mt-8 max-w-md text-[1.08rem] leading-relaxed text-muted">
-                What started in Surrey is opening up to all of British Columbia. Frontier 49 brings
-                students together to learn, build and show what young people can do with AI.
-                Placeholder copy.
+      {/* ───────── The competition ───────── */}
+      <section id="competition" className={`${wrap} scroll-mt-24 pb-28 pt-8 md:pb-40 md:pt-12`}>
+        <h2 className="f-serif text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[1.04]">
+          From the 49th{" "}
+          <span className="whitespace-nowrap">
+            parallel
+            <PhotoPill src={PHOTOS.diagonal.src} />
+          </span>{" "}
+          to the 60th, one competition for every{" "}
+          <span className="whitespace-nowrap">
+            student
+            <Clover className="mx-[0.14em] inline-block h-[0.72em] w-auto align-[-0.04em]" />
+          </span>{" "}
+          in{" "}
+          <span className="whitespace-nowrap">
+            British
+            <PhotoPill src={PHOTOS.marigolds.src} />
+          </span>{" "}
+          Columbia.
+        </h2>
+
+        <div className="mt-16 grid gap-10 text-[1.06rem] leading-relaxed text-ink/80 md:mt-24 md:grid-cols-12">
+          <p className="md:col-span-4 md:col-start-5">
+            You don&rsquo;t have to be a programmer, a math person or a tech person. Pick an idea you like, a study
+            helper, a game, something for your club, and we&rsquo;ll show you how to make it with AI, one step at a
+            time.
+          </p>
+          <p className="md:col-span-4">
+            Never done anything like this? That&rsquo;s fine. That&rsquo;s exactly who it&rsquo;s for. If
+            you&rsquo;re even a little curious, there&rsquo;s a place for you on a team.
+          </p>
+        </div>
+      </section>
+
+      {/* ───────── How a season runs: photo with ASCII layered over it ───────── */}
+      <section className={`${wrap} pb-32 md:pb-44`}>
+        <div className="grid items-end gap-14 md:grid-cols-12">
+          <div className="relative md:col-span-7">
+            <div className="grain relative aspect-[4/3] overflow-hidden rounded-[14px] md:aspect-[5/4]">
+              <Image
+                src={PHOTOS.field.src}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 60vw, 100vw"
+                className="photo-drift object-cover object-[50%_40%]"
+              />
+              <pre aria-hidden className="mono absolute left-5 top-5 select-none text-[11px] leading-[1.25] text-ink/65 md:left-7 md:top-7">
+{`> season.start()
+  workshops ... ok
+  mentors ..... ok
+  build ....... _`}
+              </pre>
+            </div>
+            <div className="absolute -bottom-10 right-4 w-[58%] rounded-[14px] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_0_0_1px_rgba(0,0,0,0.04)] md:-right-10 md:w-[50%] md:p-6">
+              <AsciiClover className="text-[clamp(4.5px,0.62vw,8.5px)] text-ink/85" />
+              <p className={`${mono} mt-4 flex justify-between text-muted`}>
+                <span>Fig. 49</span>
+                <span className="hidden sm:inline">4 · 9 · 4 · 9</span>
               </p>
             </div>
-            <dl className="divide-y divide-line border-y border-line self-start">
-              {FACTS.map((f) => (
-                <div key={f.label} className="grid grid-cols-[6rem_1fr] gap-4 py-5">
-                  <dt className="text-muted">{f.label}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
-        </section>
 
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <BlurField palette="moss" className="aspect-[16/7] w-full rounded-2xl" />
+          <div className="pt-16 md:col-span-5 md:col-start-8 md:pt-0 lg:pl-8">
+            <h2 className="f-serif text-[clamp(2.2rem,3.4vw,3.3rem)] leading-[1.05]">
+              Start with zero experience. Leave knowing AI isn&rsquo;t scary.
+            </h2>
+            <p className="mt-8 text-[1.04rem] leading-relaxed text-ink/80">
+              The season starts with beginner workshops and mentors who walk you through the basics. Then your team
+              makes something together, with help whenever you get stuck. Finalists show what they made in person.
+            </p>
+            <p className={`${mono} mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-ink/60`}>
+              <span>learn</span>
+              <span aria-hidden className="text-faint">───&gt;</span>
+              <span>try</span>
+              <span aria-hidden className="text-faint">───&gt;</span>
+              <span>show</span>
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-          <h2
-            className="max-w-xl font-serif text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.02] tracking-heading"
-            style={{ fontVariationSettings: '"opsz" 96', fontWeight: 450 }}
-          >
-            How it works
-          </h2>
-          <ol className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-            {STEPS.map((s) => (
-              <li key={s.n} className="border-t border-ink pt-5">
-                <p className="text-sm text-muted">{s.n}</p>
-                <h3
-                  className="mt-3 font-serif text-[1.7rem] tracking-heading"
-                  style={{ fontVariationSettings: '"opsz" 48', fontWeight: 480 }}
+      {/* ───────── Join the team: exec recruiting ───────── */}
+      <section id="team" className="scroll-mt-20 bg-mist/60 py-28 md:py-40">
+        <div className={wrap}>
+          <div className="grid gap-10 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <h2 className="f-serif text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.02]">
+                Frontier 49 is run by students. We need a few more.
+              </h2>
+            </div>
+            <p className="text-[1.06rem] leading-relaxed text-ink/75 md:col-span-4 md:col-start-9">
+              We&rsquo;re building the team that takes this province-wide. Pick the part you want to own. You
+              don&rsquo;t need to have done it before, you need to care about getting it right.
+            </p>
+          </div>
+
+          <ul className="mt-16 border-t border-ink/10 md:mt-24">
+            {ROLES.map((r) => (
+              <li key={r.name} className="group border-b border-ink/10">
+                <a
+                  href={JOIN_URL}
+                  {...NEW_TAB}
+                  className="grid grid-cols-[3.2rem_1fr_auto] items-center gap-x-4 gap-y-2 py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] md:gap-x-8 md:py-9"
                 >
-                  {s.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
+                  <span aria-hidden className="mono text-[0.85rem] text-faint transition-colors group-hover:text-ink">
+                    {r.glyph}
+                  </span>
+                  <span className="f-serif text-[clamp(1.9rem,3.4vw,3rem)] leading-none">{r.name}</span>
+                  <span className="col-span-2 col-start-2 row-start-2 max-w-[48ch] text-[0.98rem] leading-relaxed text-ink/70 md:col-span-1 md:col-start-3 md:row-start-1">
+                    {r.line}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="relative col-start-3 row-start-1 h-12 w-12 overflow-hidden rounded-full transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-28 md:col-start-4 md:h-14 md:w-14 md:group-hover:w-36"
+                  >
+                    <Image src={r.photo.src} alt="" fill sizes="160px" className="object-cover" />
+                  </span>
+                </a>
               </li>
             ))}
-          </ol>
-        </section>
-      </main>
+          </ul>
+
+          <div id="apply" className="mt-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[44ch] text-[1rem] text-ink/70">
+              Grades 8 to 12, anywhere in BC. Applications are short: who you are, which role, and why you
+              want to help.
+            </p>
+            <a href={JOIN_URL} {...NEW_TAB} className={btnInk}>
+              Join the team <Arrow />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Where it started ───────── */}
+      <section id="story" className={`${wrap} scroll-mt-24 pb-28 pt-28 md:pb-40 md:pt-40`}>
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <h2 className="f-serif max-w-[17ch] text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[1.04]">
+              Before it was Frontier 49, it was one library in Surrey.
+            </h2>
+          </div>
+          <div className="text-[1.04rem] leading-relaxed text-ink/75 md:col-span-4 md:col-start-9">
+            <p>
+              On June 23, 2026, the Fleetwood Park AI Club ran the first Surrey AI Youth Summit: one very long day of
+              teams building, mentors helping and judges walking the tables.
+            </p>
+            <p className="mt-4">
+              This year it opens to every school in the province, under a new name: the 49th parallel, BC&rsquo;s
+              southern border, and the starting line.
+            </p>
+            <Link href="/recap" className="group mt-8 inline-flex items-center gap-2 text-[1rem] text-ink">
+              <span className="underline decoration-1 underline-offset-[6px]">See the 2026 recap</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </div>
+        <div className="mt-16 grid gap-12 sm:grid-cols-3 sm:gap-8 md:mt-24">
+          {FRAMES.map((f) => (
+            <Link key={f.src} href="/recap" className={`group block ${f.cls}`}>
+              <p className={`${mono} mb-3 leading-[1.6] text-muted`}>
+                {f.top}
+                <br />
+                <span className="text-ink">{f.bottom}</span>
+              </p>
+              <Image
+                src={f.src}
+                alt=""
+                width={1200}
+                height={880}
+                sizes="(min-width: 640px) 33vw, 100vw"
+                className="aspect-[4/5] w-full rounded-[6px] object-cover transition-transform duration-500 group-hover:-translate-y-1"
+              />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── Close: photo panel ───────── */}
+      <section className="flex justify-center px-2.5 py-10 md:px-4 md:py-16">
+        <div className="grain relative flex min-h-[56svh] w-full flex-col items-center overflow-hidden rounded-[22px] px-6 pb-20 pt-12 text-center md:min-h-[50svh] md:w-[50vw] md:min-w-[620px] md:rounded-[26px] md:pt-14">
+          <Image src={PHOTOS.hills.src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="photo-drift object-cover object-[50%_0%]" />
+          <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-white/60 via-white/25 to-transparent" />
+          <div className="relative z-10 flex flex-col items-center">
+            <Clover className="h-8 w-auto text-ink md:h-9" />
+            <h2 className="f-serif mt-6 max-w-[14ch] text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[1.02]">
+              Help more students try AI.
+            </h2>
+            <p className="mt-5 max-w-[38ch] rounded-2xl bg-white/75 px-5 py-3 text-[0.98rem] leading-relaxed text-ink/80 backdrop-blur-md">
+              We need people for logistics, sponsorships, outreach, design and tech. No experience needed here either.
+            </p>
+            <a
+              href={JOIN_URL}
+              {...NEW_TAB}
+              className="group mt-5 inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-[0.95rem] font-medium text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5"
+            >
+              Join the team <Arrow />
+            </a>
+          </div>
+          <AsciiRidge className="absolute inset-x-0 bottom-0 text-white/70" />
+        </div>
+      </section>
 
       <Footer />
     </>

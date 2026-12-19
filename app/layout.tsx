@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
+// Full Fraunces variable font (opsz, wght, SOFT, WONK axes), self-hosted.
 const fraunces = localFont({
-  src: [
-    { path: "./fonts/fraunces-latin-opsz-normal.woff2", weight: "100 900", style: "normal" },
-    { path: "./fonts/fraunces-latin-opsz-italic.woff2", weight: "100 900", style: "italic" },
-  ],
+  src: "./fonts/fraunces-latin-full-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -22,9 +22,9 @@ const inclusive = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Frontier 49: BC's AI competition for grades 8–12",
+  title: "Frontier 49: an AI competition for BC students, no experience needed",
   description:
-    "The Surrey AI Youth Summit is back as Frontier 49, a BC-wide AI competition for students in grades 8 to 12. Spring 2027.",
+    "No code. No experience. Frontier 49 is an AI competition for BC students in grades 8 to 12 that shows AI is a lot less scary than it sounds. Spring 2027.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

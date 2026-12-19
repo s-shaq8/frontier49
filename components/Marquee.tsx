@@ -53,8 +53,8 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 
 export function Marquee() {
   return (
-    <section aria-labelledby="partners-heading" className="py-20">
-      <h2 id="partners-heading" className="mx-auto mb-10 max-w-6xl px-6 text-center text-sm text-muted md:px-10">
+    <section aria-labelledby="partners-heading" className="py-20 md:py-24">
+      <h2 id="partners-heading" className="mono mx-auto mb-10 max-w-[1280px] px-6 text-center text-[0.72rem] uppercase tracking-[0.1em] text-muted md:px-10">
         Partners and schools involved
       </h2>
       <div

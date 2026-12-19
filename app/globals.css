@@ -3,15 +3,14 @@
 @theme {
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-sans: var(--font-inclusive), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 
   --color-ink: #161614;
-  --color-muted: #6a6a63;
-  --color-line: #e6e5df;
+  --color-muted: #6f6f68;
+  --color-faint: #b9b8b1;
+  --color-line: #e7e6e0;
   --color-paper: #ffffff;
-  --color-moss: #3f5a3c;
-
-  --tracking-display: -0.028em;
-  --tracking-heading: -0.022em;
+  --color-mist: #f1f0ec;
 }
 
 html {
@@ -26,24 +25,67 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Fraunces: keep the soft, upright display cut that matches the Canva lockup. */
-.font-serif {
-  font-optical-sizing: auto;
+/* Wordmark: the same Fraunces as the headings (500, opsz 60, SOFT 100), with tracking measured off
+   Sakit's Canva lockup (frontier49-wordmark-black.png) so the letters sit as tight as they do there. */
+.f-lockup {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.063em;
+  word-spacing: -0.003em;
 }
+
+/* Headings: medium 500, soft, moderate contrast (mid optical size), tight tracking. */
+.f-serif {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Film grain over blurred photos. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/grain.png");
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+@keyframes ridge {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ridge-track { animation: ridge 90s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.badge-spin { animation: spin 40s linear infinite; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.08); }
+  50% { transform: translate3d(-2.5%, 0, 0) scale(1.08); }
+}
+.photo-drift { animation: drift 28s ease-in-out infinite; }
 
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
+.marquee-track { animation: marquee 50s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track, .ridge-track, .badge-spin, .photo-drift { animation: none; }
 }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
